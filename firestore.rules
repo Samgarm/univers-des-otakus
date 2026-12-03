@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth != null; }
+    match /lyon_players/{uid}   { allow read: if me(); allow write: if me() && request.auth.uid == uid; }
+    match /lyon_world/{uid}     { allow read: if me(); allow write: if me() && request.auth.uid == uid; }
+    match /lyon_alliances/{uid} { allow read: if me(); allow write: if me() && request.auth.uid == uid; }
+    match /lyon_chat/{id} {
+      allow read: if me();
+      allow create: if me() && request.resource.data.uid == request.auth.uid && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 160;
+    }
+    match /lyon_dm/{id} {
+      allow read: if me() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
+      allow create: if me() && request.resource.data.from == request.auth.uid && request.resource.data.text.size() <= 160;
+    }
+    match /lyon_attacks/{id} {
+      allow read: if me() && resource.data.to == request.auth.uid;
+      allow create: if me() && request.resource.data.from == request.auth.uid;
+    }
+    match /lyon_results/{id} {
+      allow read: if me() && resource.data.to == request.auth.uid;
+      allow create: if me() && request.resource.data.from == request.auth.uid;
+    }
+    match /lyon_gifts/{id} {
+      allow read: if me() && resource.data.to == request.auth.uid;
+      allow create: if me() && request.resource.data.from == request.auth.uid && request.resource.data.amt <= 500;
+    }
+    match /lyon_ainv/{id} {
+      allow read, delete: if me() && resource.data.to == request.auth.uid;
+      allow create: if me() && request.resource.data.from == request.auth.uid;
+    }
+    match /lyon_amem/{uid} {
+      allow read: if me() && request.auth.uid == uid;
+      allow create, update: if me() && request.resource.data.leader == request.auth.uid;
+      allow delete: if me() && (request.auth.uid == uid || resource.data.leader == request.auth.uid);
+    }
+    match /lyon_achat/{id} {
+      allow read: if me();
+      allow create: if me() && request.resource.data.from == request.auth.uid && request.resource.data.text.size() <= 160;
+    }
+    match /lyon_reports/{id} { allow create: if me() && request.resource.data.from == request.auth.uid; }
+  }
+}
