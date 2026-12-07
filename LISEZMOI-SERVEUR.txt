@@ -1,7 +1,0 @@
-SÉCURISER LE JEU ENTRE JOUEURS
-1) Firestore -> Règles : coller firestore.rules, Publier.
-2) Authentication -> Anonyme : activer. Domaines autorisés : ajouter ton-pseudo.github.io.
-3) (Optionnel, forfait Blaze) Cloud Functions : firebase init functions, remplacer functions/index.js par celui-ci, firebase deploy --only functions.
-   La fonction résout les attaques côté serveur à partir des sauvegardes réelles (anti-triche).
-   Le jeu actuel ne dépend PAS de ce fichier : sans lui, c'est le navigateur de la victime qui calcule (triche possible).
-4) Publier sur GitHub Pages : Settings -> Pages -> branche main / racine.
