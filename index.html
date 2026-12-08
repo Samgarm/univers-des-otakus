@@ -6,10 +6,20 @@
 <meta name="theme-color" content="#0d0d12">
 <title>Samuel AI</title>
 <meta name="description" content="Samuel AI — assistant IA multi-modèles, installable sur téléphone.">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Samuel AI"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body></body>
+<script>
+  // NETTOYAGE DE L'ANCIEN CACHE
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      for(let r of regs) r.unregister();
+    });
+    caches.keys().then(function(names) {
+      for (let name of names) caches.delete(name);
+    });
+  }
+</script>
 <script src="app.js"></script>
 </html>
