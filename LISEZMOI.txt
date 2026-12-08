@@ -1,0 +1,34 @@
+SAMUEL AI — assistant IA multi-modèles, installable sur téléphone
+=================================================================
+Code écrit de zéro. L'IA est branchée via le SDK officiel Puter.js (https://js.puter.com/v2/).
+
+PUBLIER (GitHub Pages)
+1. Remplace tous les fichiers de ton dépôt par ceux de ce dossier (index.html, style.css, app.js, manifest.json, service-worker.js, icon-*.png).
+2. Supprime les anciens fichiers (Claude.html, run_server.bat, README, demo.gif, LICENSE de l'ancien projet) : ils ne font plus partie de l'app.
+3. Active GitHub Pages (Settings > Pages > branche main, dossier /root).
+4. Ouvre l'adresse sur ton téléphone > menu du navigateur > « Ajouter à l'écran d'accueil ».
+
+TON LOGO
+Remplace icon-192.png, icon-512.png et icon-maskable-512.png par ton image (mêmes tailles, PNG).
+Le maskable doit garder ton sujet au centre (marge de ~12 %).
+
+CHANGER LE NOM
+Dans app.js : const APP = { name: "Samuel AI", tag: "..." } ; dans index.html, manifest.json (name, short_name).
+
+MODÈLES
+- Le catalogue exact de ton compte Puter : Modèles > « Charger le catalogue Puter ».
+- Un modèle absent de la liste : « Ajouter par ID ».
+- « Créer mon modèle » : un vrai modèle + tes instructions + tes réglages, sous ton nom.
+
+VERSION 2
+- Chargement de Puter à la demande + bouton Réglages > « Tester la connexion Puter » (diagnostic).
+- Identité : l'IA dit qu'elle a été créée par Samuel (texte modifiable dans Réglages > Identité de l'IA).
+- Code : consignes de codage complètes, coloration syntaxique, canevas Aperçu/Code, personnage Codeur (créativité basse).
+- Mode 🔎 Recherche approfondie.
+
+SI L'IA NE RÉPOND PAS
+Ouvre l'app depuis son adresse GitHub Pages dans Chrome (pas dans un aperçu de WhatsApp ou de discussion, qui bloque les scripts externes), puis Réglages > Tester la connexion Puter > Se connecter.
+
+IMPORTANT
+- Les noms/ID de modèles et les quotas dépendent de Puter et peuvent changer. Vérifie leurs conditions (User-Pays, limites).
+- Les conversations restent sur l'appareil (IndexedDB). Exporte une sauvegarde dans Réglages.
