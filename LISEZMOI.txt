@@ -1,9 +1,0 @@
-CERCLE — version 1
-
-1) Mets tous les fichiers du zip dans un dépôt GitHub (même dossier) et active GitHub Pages.
-2) Ouvre le lien dans Chrome sur ton téléphone, puis menu ⋮ > « Installer l'application ».
-3) Dans Cercle : Moi > Intelligence artificielle : colle ta clé Gemini ou Mistral, puis « Tester ».
-   Les clés restent dans ton téléphone. NE LES METS JAMAIS dans les fichiers du site.
-4) Sans clé, les personnages répondent en mode léger (sans IA).
-
-Cette version fonctionne sur un seul téléphone. La connexion entre amis (numéro + mot de passe) et la caisse partagée arrivent ensuite.
