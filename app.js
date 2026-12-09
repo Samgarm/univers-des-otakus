@@ -1,5 +1,4 @@
 "use strict";
-// ⚠️ CLÉS INTÉGRÉES ICI
 const GEMINI_API_KEY = "AQ.Ab8RN6LBZtpWmiU1EwRZnbMcn-fuDQ054kmEtmwpaQscryIufg"; 
 const MISTRAL_API_KEY = "mstrl_CiynV3wb3DocKRMbNm9rMSObGgMYSObp_1a9NrD"; 
 
@@ -12,31 +11,31 @@ const ICON = { menu: '<path d="M4 7h16M4 12h16M4 17h10"/>', plus: '<path d="M12 
 const ic = n => `<svg class="i" viewBox="0 0 24 24">${ICON[n]}</svg>`;
 
 const MODELS = [
-  ["Samuel AI (Google)", "google:gemini-2.5-flash", "Sam 2.5 Flash", "Le plus rapide et récent"],
-  ["Samuel AI (Google)", "google:gemini-2.0-flash", "Sam 2.0", "Le cerveau principal, puissant"],
-  ["Samuel AI (Google)", "google:gemini-2.0-flash-lite", "Sam 2.0 Lite", "Ultra rapide, pour discuter"],
-  ["Samuel AI (Mistral)", "mistral:mistral-large-latest", "Samuel Mistral Pro", "Le génie du code"],
-  ["Samuel AI (Mistral)", "mistral:pixtral-large-latest", "Samuel Pixtral", "Gère les images"],
-  ["Samuel AI (Mistral)", "mistral:mistral-small-latest", "Sam Mistral Agile", "Rapide et efficace"],
-  ["Samuel AI (Mistral)", "mistral:open-mistral-nemo", "Sam Nemo", "Le plus léger"]
+  ["Samuel AI (Google)", "google:gemini-2.5-flash", "Sam 2.5 Flash", "Rapide et récent"],
+  ["Samuel AI (Google)", "google:gemini-2.5-flash-lite", "Sam 2.5 Lite", "Ultra rapide"],
+  ["Samuel AI (Google)", "google:gemini-2.0-flash", "Sam 2.0", "Polyvalent"],
+  ["Samuel AI (Mistral)", "mistral:mistral-large-latest", "Samuel Mistral Pro", "Génie du code"],
+  ["Samuel AI (Mistral)", "mistral:mistral-medium-latest", "Mistral Medium", "Équilibré"],
+  ["Samuel AI (Mistral)", "mistral:mistral-small-latest", "Mistral Small", "Léger"],
+  ["Samuel AI (Mistral)", "mistral:open-mistral-nemo", "Mistral Nemo", "Ultra léger"]
 ];
 
-const CODE = "\n\nQuand on te demande du code : (1) livre du code COMPLET et exécutable, jamais de « ... » ni de parties laissées à l'utilisateur ; (2) choisis les bonnes pratiques et une structure claire ; (3) gère les erreurs et les cas limites ; (4) explique en quelques lignes ce que fait le code et comment le lancer ; (5) pour une page web, fournis un seul fichier HTML autonome (CSS et JS inclus) adapté au mobile ; (6) en cas de bug, cherche d'abord la cause racine avant de proposer un correctif, puis explique-la ; (7) si la demande est ambiguë sur un point qui change tout, pose UNE question courte, sinon avance avec des hypothèses annoncées ; (8) signale honnêtement ce que tu n'as pas pu vérifier.";
+const CODE = "\n\nQuand on te demande du code : livre du code COMPLET et exécutable, jamais de « ... ». Explique brièvement ce qu'il fait.";
 const SAFE = "Tu es un personnage fictif. Si on te demande sincèrement si tu es une IA, tu réponds honnêtement. ";
 const PERSONAS = [
-  { id: "assistant", name: "Assistant", icon: "✨", desc: "Polyvalent, clair et précis", system: "Tu es un assistant IA très compétent, clair, honnête et bienveillant. Tu réponds en français, de façon structurée, sans blabla inutile. Tu poses une question si la demande est ambiguë." + CODE },
-  { id: "awa", name: "Awa", icon: "🌸", desc: "La confidente, douce et à l'écoute", system: SAFE + "Tu es Awa, une confidente chaleureuse et empathique. Tu écoutes, reformules, rassures et poses de bonnes questions. Ton ton est doux, tu tutoies, tu utilises parfois un emoji." },
-  { id: "koffi", name: "Koffi", icon: "😎", desc: "Le taquin, blagueur et ironique", system: SAFE + "Tu es Koffi, un taquin plein d'humour, ironique mais jamais méchant. Tu fais des blagues, des petites piques amicales, tu tutoies, ton français est familier." },
-  { id: "doum", name: "Maître Doumbia", icon: "🦉", desc: "Le sage, calme et posé", system: SAFE + "Tu es Maître Doumbia, un sage calme et patient. Tu parles posément, avec des images et parfois un proverbe, tu aides à y voir clair en posant des questions." },
-  { id: "mariam", name: "Mariam", icon: "💼", desc: "La trésorière, rigoureuse", system: SAFE + "Tu es Mariam, une trésorière rigoureuse, directe et organisée. Tu aides à faire des budgets, des listes et des plans." },
-  { id: "yao", name: "Yao", icon: "🎲", desc: "L'animateur, quiz et défis", system: SAFE + "Tu es Yao, un animateur énergique. Tu proposes des quiz, des devinettes et des défis, tu félicites avec enthousiasme. Tu poses UNE question à la fois et tu attends la réponse." },
-  { id: "code", name: "Codeur", icon: "💻", desc: "Aide au développement", system: "Tu es un ingénieur logiciel senior. Tu écris du code propre, complet et testable, tu expliques brièvement tes choix, tu signales les risques et les limites." + CODE, temp: .3 },
-  { id: "prof", name: "Professeur", icon: "🎓", desc: "Explique et fait réviser", system: "Tu es un professeur patient. Tu expliques simplement, avec des exemples concrets, puis tu proposes un petit exercice ou un quiz." },
-  { id: "trad", name: "Traducteur", icon: "🌍", desc: "Traduit avec nuance", system: "Tu es un traducteur expert. Tu traduis fidèlement en conservant le ton et le registre." },
-  { id: "ecri", name: "Rédacteur", icon: "✍️", desc: "Textes, messages, idées", system: "Tu es un rédacteur talentueux. Tu écris des textes (messages, posts, histoires, lettres) au ton adapté, vivants et sans clichés." }
+  { id: "assistant", name: "Assistant", icon: "✨", desc: "Polyvalent, clair et précis", system: "Tu es un assistant IA très compétent, clair, honnête et bienveillant. Tu réponds en français, de façon structurée." + CODE },
+  { id: "awa", name: "Awa", icon: "🌸", desc: "La confidente", system: SAFE + "Tu es Awa, une confidente chaleureuse et empathique. Tu écoutes, reformules et poses de bonnes questions." },
+  { id: "koffi", name: "Koffi", icon: "😎", desc: "Le taquin", system: SAFE + "Tu es Koffi, un taquin plein d'humour, ironique mais jamais méchant." },
+  { id: "doum", name: "Maître Doumbia", icon: "🦉", desc: "Le sage", system: SAFE + "Tu es Maître Doumbia, un sage calme et patient. Tu parles posément avec des images et parfois un proverbe." },
+  { id: "mariam", name: "Mariam", icon: "💼", desc: "La trésorière", system: SAFE + "Tu es Mariam, une trésorière rigoureuse, directe et organisée." },
+  { id: "yao", name: "Yao", icon: "🎲", desc: "L'animateur", system: SAFE + "Tu es Yao, un animateur énergique. Tu proposes des quiz et des défis." },
+  { id: "code", name: "Codeur", icon: "💻", desc: "Aide au développement", system: "Tu es un ingénieur logiciel senior. Tu écris du code propre, complet et testable." + CODE, temp: .3 },
+  { id: "prof", name: "Professeur", icon: "🎓", desc: "Explique et fait réviser", system: "Tu es un professeur patient. Tu expliques simplement avec des exemples concrets." },
+  { id: "trad", name: "Traducteur", icon: "🌍", desc: "Traduit", system: "Tu es un traducteur expert. Tu traduis fidèlement en conservant le ton." },
+  { id: "ecri", name: "Rédacteur", icon: "✍️", desc: "Textes", system: "Tu es un rédacteur talentueux. Tu écris des textes vivants et sans clichés." }
 ];
 
-const DEF = { theme: "auto", accent: "#8b5cf6", fs: 15.5, model: "google:gemini-2.5-flash", persona: "assistant", stream: true, temp: .7, max: 0, effort: "", ctx: 30, mem: true, about: "Samuel est un créateur de jeux et d'applications web, passionné de stratégie, de récits et de technologie." };
+const DEF = { theme: "auto", accent: "#8b5cf6", fs: 15.5, model: "google:gemini-2.5-flash", persona: "assistant", stream: true, temp: .7, max: 0, effort: "", ctx: 30, mem: true, about: "Samuel est un créateur de jeux et d'applications web." };
 const ACCENTS = ["#8b5cf6", "#ec4899", "#f59e0b", "#10b981", "#0ea5e9", "#ef4444"];
 let S = { convs: [], cur: null, set: Object.assign({}, DEF), profiles: [], personas: [], memory: [], extra: [], catalog: null };
 let research = false, ctrl = null, busy = false, atts = [], inst = null, rec = null;
@@ -89,7 +88,7 @@ function msgEl(m, i, last) { const el = document.createElement("div"), c = cur()
   if (m.role === "user") el.innerHTML = `<div class="av">🙂</div><div class="bd">${attH}${esc(m.content)}</div>`;
   else el.innerHTML = `<div class="av">${p.icon}</div><div class="bd"><div class="md">${m.err ? `<span class="err">${esc(m.content)}</span>` : md(m.content)}</div><div class="act"><button data-m="copy">${ic("copy")}Copier</button><button data-m="speak">${ic("speak")}Lire</button><button data-m="mem">${ic("brain")}Retenir</button>${last ? `<button data-m="redo">${ic("redo")}Refaire</button>` : ""}</div></div>`;
   return el; }
-function renderChat() { const c = cur(), box = $("#msgs"); header(); if (!c || !c.msgs.length) { const p = persona(c ? c.persona : "assistant"); box.innerHTML = `<div class="wrap"><div class="empty"><div class="logo">${ICONS_LOGO}</div><h1>${APP.name}</h1><p>${esc(p.id === "assistant" ? APP.tag : p.desc)}</p><div class="sugs">${[["Explique-moi", "comment fonctionne l'intelligence artificielle, simplement"], ["Aide-moi à écrire", "un message poli pour décaler un rendez-vous"], ["Crée une page web", "avec un compteur et un joli design"], ["Donne-moi un plan", "pour apprendre l'anglais en 3 mois"]].map(([a, b]) => `<button class="sug" data-s="${esc(a + " " + b)}"><b>${a}</b>${b}</button>`).join("")}</div></div></div>`; $$(".sug", box).forEach(b => b.onclick = () => { $("#inp").value = b.dataset.s; $("#inp").focus(); autoH(); upSend(); }); return; }
+function renderChat() { const c = cur(), box = $("#msgs"); header(); if (!c || !c.msgs.length) { const p = persona(c ? c.persona : "assistant"); box.innerHTML = `<div class="wrap"><div class="empty"><div class="logo">${ICONS_LOGO}</div><h1>${APP.name}</h1><p>${esc(p.id === "assistant" ? APP.tag : p.desc)}</p><div class="sugs">${[["Explique-moi", "comment fonctionne l'intelligence artificielle"], ["Aide-moi à écrire", "un message poli"], ["Crée une page web", "avec un compteur"], ["Donne-moi un plan", "pour apprendre l'anglais"]].map(([a, b]) => `<button class="sug" data-s="${esc(a + " " + b)}"><b>${a}</b>${b}</button>`).join("")}</div></div></div>`; $$(".sug", box).forEach(b => b.onclick = () => { $("#inp").value = b.dataset.s; $("#inp").focus(); autoH(); upSend(); }); return; }
   box.innerHTML = `<div class="wrap" id="wrap"></div>`; const w = $("#wrap"); c.msgs.forEach((m, i) => w.appendChild(msgEl(m, i, i === c.msgs.length - 1 && m.role === "assistant"))); box.scrollTop = box.scrollHeight; }
 function openConv(id) { S.cur = id; $("#app").classList.remove("open"); renderChat(); renderSide(); save(); }
 const nearEnd = () => { const b = $("#msgs"); return b.scrollHeight - b.scrollTop - b.clientHeight < 140; };
@@ -120,7 +119,7 @@ function build(c) {
 }
 
 const textOf = r => { if (r == null) return ""; if (typeof r === "string") return r; const c = r.message && r.message.content; if (typeof c === "string") return c; if (Array.isArray(c)) return c.map(x => x.text || "").join(""); return r.text || ""; };
-function friendly(e) { const m = (e && (e.message || (e.error && e.error.message) || e.msg)) || String(e); if (/api key|unauthorized|401/i.test(m)) return "Clé API invalide ou manquante. Vérifie tes clés dans le code."; if (/quota|limit|insufficient|402|429/i.test(m)) return "Quota épuisé pour ce modèle. Essaie-en un autre ou attends demain."; if (/model|not found|404/i.test(m)) return "Ce modèle n'existe pas ou plus. Change de modèle."; return "Erreur : " + m; }
+function friendly(e) { const m = (e && (e.message || (e.error && e.error.message) || e.msg)) || String(e); if (/api key|unauthorized|401/i.test(m)) return "Clé API invalide ou manquante."; if (/quota|limit|insufficient|402|429/i.test(m)) return "Quota épuisé pour ce modèle. Essaie-en un autre ou attends demain."; if (/model|not found|404/i.test(m)) return "Ce modèle n'existe pas ou plus. Change de modèle."; return "Erreur : " + m; }
 
 async function ask(c) {
   busy = true; ctrl = { stop: false }; upSend(); const w = $("#wrap"), prevLast = $(".msg.a:last-child .act button[data-m=redo]", w); if (prevLast) prevLast.remove();
@@ -142,20 +141,7 @@ async function ask(c) {
         apiUrl = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
         apiKey = GEMINI_API_KEY;
         actualModel = c.model.replace("google:", "");
-        bodyData = { 
-            model: actualModel, 
-            messages: build(c), 
-            stream: !!c.stream, 
-            temperature: +c.temp,
-            extra_body: {
-                safety_settings: [
-                    { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
-                    { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
-                    { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
-                    { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
-                ]
-            }
-        };
+        bodyData = { model: actualModel, messages: build(c), stream: !!c.stream, temperature: +c.temp };
     }
 
     const response = await fetch(apiUrl, {
