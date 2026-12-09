@@ -1,4 +1,5 @@
 "use strict";
+// ⚠️ CLÉS API INTÉGRÉES
 const GEMINI_API_KEY = "AQ.Ab8RN6LBZtpWmiU1EwRZnbMcn-fuDQ054kmEtmwpaQscryIufg"; 
 const MISTRAL_API_KEY = "mstrl_CiynV3wb3DocKRMbNm9rMSObGgMYSObp_1a9NrD"; 
 
@@ -11,13 +12,16 @@ const ICON = { menu: '<path d="M4 7h16M4 12h16M4 17h10"/>', plus: '<path d="M12 
 const ic = n => `<svg class="i" viewBox="0 0 24 24">${ICON[n]}</svg>`;
 
 const MODELS = [
-  ["Samuel AI (Google)", "google:gemini-2.5-flash", "Sam 2.5 Flash", "Rapide et récent"],
-  ["Samuel AI (Google)", "google:gemini-2.5-flash-lite", "Sam 2.5 Lite", "Ultra rapide"],
-  ["Samuel AI (Google)", "google:gemini-2.0-flash", "Sam 2.0", "Polyvalent"],
-  ["Samuel AI (Mistral)", "mistral:mistral-large-latest", "Samuel Mistral Pro", "Génie du code"],
-  ["Samuel AI (Mistral)", "mistral:mistral-medium-latest", "Mistral Medium", "Équilibré"],
-  ["Samuel AI (Mistral)", "mistral:mistral-small-latest", "Mistral Small", "Léger"],
-  ["Samuel AI (Mistral)", "mistral:open-mistral-nemo", "Mistral Nemo", "Ultra léger"]
+  // --- GOOGLE GEMINI (Noms techniques corrigés) ---
+  ["Samuel AI (Google)", "google:gemini-1.5-flash", "Sam 1.5 Flash", "Le plus stable (1500 req/jour)"],
+  ["Samuel AI (Google)", "google:gemini-1.5-pro", "Sam 1.5 Pro", "Le plus intelligent"],
+  ["Samuel AI (Google)", "google:gemini-1.5-flash-8b", "Sam 1.5 Lite", "Ultra rapide"],
+  ["Samuel AI (Google)", "google:gemini-2.0-flash-exp", "Sam 2.0 Exp", "Le tout nouveau"],
+  
+  // --- MISTRAL ---
+  ["Samuel AI (Mistral)", "mistral:mistral-small-latest", "Mistral Small", "Rapide et gratuit"],
+  ["Samuel AI (Mistral)", "mistral:open-mistral-nemo", "Mistral Nemo", "Léger et efficace"],
+  ["Samuel AI (Mistral)", "mistral:mistral-large-latest", "Mistral Pro", "Puissant"]
 ];
 
 const CODE = "\n\nQuand on te demande du code : livre du code COMPLET et exécutable, jamais de « ... ». Explique brièvement ce qu'il fait.";
@@ -35,7 +39,7 @@ const PERSONAS = [
   { id: "ecri", name: "Rédacteur", icon: "✍️", desc: "Textes", system: "Tu es un rédacteur talentueux. Tu écris des textes vivants et sans clichés." }
 ];
 
-const DEF = { theme: "auto", accent: "#8b5cf6", fs: 15.5, model: "google:gemini-2.5-flash", persona: "assistant", stream: true, temp: .7, max: 0, effort: "", ctx: 30, mem: true, about: "Samuel est un créateur de jeux et d'applications web." };
+const DEF = { theme: "auto", accent: "#8b5cf6", fs: 15.5, model: "google:gemini-1.5-flash", persona: "assistant", stream: true, temp: .7, max: 0, effort: "", ctx: 30, mem: true, about: "Samuel est un créateur de jeux et d'applications web." };
 const ACCENTS = ["#8b5cf6", "#ec4899", "#f59e0b", "#10b981", "#0ea5e9", "#ef4444"];
 let S = { convs: [], cur: null, set: Object.assign({}, DEF), profiles: [], personas: [], memory: [], extra: [], catalog: null };
 let research = false, ctrl = null, busy = false, atts = [], inst = null, rec = null;
@@ -208,7 +212,7 @@ function modelSheet() { const c = cur(); let q = "";
     h += `<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn g sm" id="mAdd">＋ Ajouter par ID</button></div>`;
     v.querySelector(".sh").innerHTML = h; const mq = $("#mq", v); mq.oninput = () => { q = mq.value.toLowerCase(); const pos = mq.selectionStart; draw(v); const n = $("#mq", v); n.focus(); n.setSelectionRange(pos, pos); };
     $$(".row", v).forEach(r => r.onclick = () => { const id = r.dataset.id; if (r.dataset.prof) { const p = S.profiles.find(x => x.id === id); Object.assign(c, { model: p.model, profile: p.id, sys: p.system || null, temp: p.temp, max: p.max, effort: p.effort || "" }); if (p.persona) c.persona = p.persona; } else { c.model = id; c.profile = null; } S.set.model = c.model; save(); header(); v.close(); toast("Modèle : " + modelName(c.model)); });
-    $("#mAdd", v).onclick = () => { const id = prompt("ID exact (ex: google:gemini-2.5-flash ou mistral:mistral-large-latest) :"); if (!id || !id.trim()) return; const nm = prompt("Nom à afficher :", id.trim()) || id.trim(); S.extra.push(["Perso", id.trim(), nm.trim()]); c.model = id.trim(); c.profile = null; S.set.model = c.model; save(); header(); v.close(); toast("Modèle ajouté"); };
+    $("#mAdd", v).onclick = () => { const id = prompt("ID exact (ex: google:gemini-1.5-flash ou mistral:mistral-large-latest) :"); if (!id || !id.trim()) return; const nm = prompt("Nom à afficher :", id.trim()) || id.trim(); S.extra.push(["Perso", id.trim(), nm.trim()]); c.model = id.trim(); c.profile = null; S.set.model = c.model; save(); header(); v.close(); toast("Modèle ajouté"); };
   };
   const v = sheet(""); draw(v); }
 function profileSheet(p) { p = p || { id: uid(), name: "", icon: "🧠", model: cur().model, persona: cur().persona, system: "", temp: .7, max: 0, effort: "" }; const isNew = !S.profiles.find(x => x.id === p.id);
