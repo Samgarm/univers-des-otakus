@@ -1,6 +1,0 @@
-LE CERCLE
-
-1) Mets tous les fichiers du zip dans un dépôt GitHub (même dossier, à la racine), puis active GitHub Pages (Settings > Pages > Deploy from a branch > main).
-2) Ouvre le lien dans Chrome sur ton téléphone, menu ⋮ > « Installer l'application ».
-3) Les clés IA ne sont PAS dans le code : elles sont dans ton relais Cloudflare (cercle-ia). N'écris jamais de clé dans un fichier GitHub.
-4) Pour les amis : GUIDE-FIREBASE.txt (règles Firestore + E-mail/Mot de passe + domaine autorisé).
