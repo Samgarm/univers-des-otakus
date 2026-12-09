@@ -1,24 +1,24 @@
 "use strict";
-const GEMINI_API_KEY = "COLLE_TA_CLE_GOOGLE_ICI"; 
-const MISTRAL_API_KEY = "COLLE_TA_CLE_MISTRAL_ICI"; 
+// ⚠️ CLÉS INTÉGRÉES ICI
+const GEMINI_API_KEY = "AQ.Ab8RN6LBZtpWmiU1EwRZnbMcn-fuDQ054kmEtmwpaQscryIufg"; 
+const MISTRAL_API_KEY = "mstrl_CiynV3wb3DocKRMbNm9rMSObGgMYSObp_1a9NrD"; 
 
 const APP = { name: "Samuel AI", tag: "Ton assistant personnel, sur téléphone." };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const ICON = { menu: '<path d="M4 7h16M4 12h16M4 17h10"/>', plus: '<path d="M12 5v14M5 12h14"/>', send: '<path d="M12 19V5M5 12l7-7 7 7"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/>', clip: '<path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8L13 3.4a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6L14 8.2"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', copy: '<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>', redo: '<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/>', speak: '<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>', edit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', brain: '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4a3 3 0 0 0-3 0zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', dots: '<circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/>', down: '<path d="M12 4v12M6 12l6 6 6-6M5 21h14"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', chev: '<path d="m6 9 6 6 6-6"/>' };
 const ic = n => `<svg class="i" viewBox="0 0 24 24">${ICON[n]}</svg>`;
 
 const MODELS = [
-  ["Samuel AI (Google)", "google:gemini-2.0-flash", "Sam 2.0", "Le cerveau principal, rapide et puissant"],
-  ["Samuel AI (Google)", "google:gemini-2.0-flash-lite", "Sam 2.0 Lite", "Ultra rapide pour les discussions simples"],
-  ["Samuel AI (Google)", "google:gemini-1.5-pro", "Samuel 1.5 Pro", "Pour les tâches très complexes et le code"],
-  ["Samuel AI (Mistral)", "mistral:mistral-large-latest", "Samuel Mistral Pro", "Le génie du code et de la réflexion"],
-  ["Samuel AI (Mistral)", "mistral:pixtral-large-latest", "Samuel Pixtral", "Gère les images et le texte"],
+  ["Samuel AI (Google)", "google:gemini-2.5-flash", "Sam 2.5 Flash", "Le plus rapide et récent"],
+  ["Samuel AI (Google)", "google:gemini-2.0-flash", "Sam 2.0", "Le cerveau principal, puissant"],
+  ["Samuel AI (Google)", "google:gemini-2.0-flash-lite", "Sam 2.0 Lite", "Ultra rapide, pour discuter"],
+  ["Samuel AI (Mistral)", "mistral:mistral-large-latest", "Samuel Mistral Pro", "Le génie du code"],
+  ["Samuel AI (Mistral)", "mistral:pixtral-large-latest", "Samuel Pixtral", "Gère les images"],
   ["Samuel AI (Mistral)", "mistral:mistral-small-latest", "Sam Mistral Agile", "Rapide et efficace"],
-  ["Samuel AI (Mistral)", "mistral:open-mistral-nemo", "Sam Nemo", "Le plus léger et ouvert"]
+  ["Samuel AI (Mistral)", "mistral:open-mistral-nemo", "Sam Nemo", "Le plus léger"]
 ];
 
 const CODE = "\n\nQuand on te demande du code : (1) livre du code COMPLET et exécutable, jamais de « ... » ni de parties laissées à l'utilisateur ; (2) choisis les bonnes pratiques et une structure claire ; (3) gère les erreurs et les cas limites ; (4) explique en quelques lignes ce que fait le code et comment le lancer ; (5) pour une page web, fournis un seul fichier HTML autonome (CSS et JS inclus) adapté au mobile ; (6) en cas de bug, cherche d'abord la cause racine avant de proposer un correctif, puis explique-la ; (7) si la demande est ambiguë sur un point qui change tout, pose UNE question courte, sinon avance avec des hypothèses annoncées ; (8) signale honnêtement ce que tu n'as pas pu vérifier.";
@@ -36,7 +36,7 @@ const PERSONAS = [
   { id: "ecri", name: "Rédacteur", icon: "✍️", desc: "Textes, messages, idées", system: "Tu es un rédacteur talentueux. Tu écris des textes (messages, posts, histoires, lettres) au ton adapté, vivants et sans clichés." }
 ];
 
-const DEF = { theme: "auto", accent: "#8b5cf6", fs: 15.5, model: "google:gemini-2.0-flash", persona: "assistant", stream: true, temp: .7, max: 0, effort: "", ctx: 30, mem: true, about: "Samuel est un créateur de jeux et d'applications web, passionné de stratégie, de récits et de technologie." };
+const DEF = { theme: "auto", accent: "#8b5cf6", fs: 15.5, model: "google:gemini-2.5-flash", persona: "assistant", stream: true, temp: .7, max: 0, effort: "", ctx: 30, mem: true, about: "Samuel est un créateur de jeux et d'applications web, passionné de stratégie, de récits et de technologie." };
 const ACCENTS = ["#8b5cf6", "#ec4899", "#f59e0b", "#10b981", "#0ea5e9", "#ef4444"];
 let S = { convs: [], cur: null, set: Object.assign({}, DEF), profiles: [], personas: [], memory: [], extra: [], catalog: null };
 let research = false, ctrl = null, busy = false, atts = [], inst = null, rec = null;
@@ -147,13 +147,14 @@ async function ask(c) {
             messages: build(c), 
             stream: !!c.stream, 
             temperature: +c.temp,
-            // Paramètres de sécurité assouplis pour Google
-            safetySettings: [
-                { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
-                { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
-                { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
-                { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
-            ]
+            extra_body: {
+                safety_settings: [
+                    { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
+                    { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
+                    { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
+                    { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
+                ]
+            }
         };
     }
 
@@ -221,7 +222,7 @@ function modelSheet() { const c = cur(); let q = "";
     h += `<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn g sm" id="mAdd">＋ Ajouter par ID</button></div>`;
     v.querySelector(".sh").innerHTML = h; const mq = $("#mq", v); mq.oninput = () => { q = mq.value.toLowerCase(); const pos = mq.selectionStart; draw(v); const n = $("#mq", v); n.focus(); n.setSelectionRange(pos, pos); };
     $$(".row", v).forEach(r => r.onclick = () => { const id = r.dataset.id; if (r.dataset.prof) { const p = S.profiles.find(x => x.id === id); Object.assign(c, { model: p.model, profile: p.id, sys: p.system || null, temp: p.temp, max: p.max, effort: p.effort || "" }); if (p.persona) c.persona = p.persona; } else { c.model = id; c.profile = null; } S.set.model = c.model; save(); header(); v.close(); toast("Modèle : " + modelName(c.model)); });
-    $("#mAdd", v).onclick = () => { const id = prompt("ID exact (ex: google:gemini-2.0-flash ou mistral:mistral-large-latest) :"); if (!id || !id.trim()) return; const nm = prompt("Nom à afficher :", id.trim()) || id.trim(); S.extra.push(["Perso", id.trim(), nm.trim()]); c.model = id.trim(); c.profile = null; S.set.model = c.model; save(); header(); v.close(); toast("Modèle ajouté"); };
+    $("#mAdd", v).onclick = () => { const id = prompt("ID exact (ex: google:gemini-2.5-flash ou mistral:mistral-large-latest) :"); if (!id || !id.trim()) return; const nm = prompt("Nom à afficher :", id.trim()) || id.trim(); S.extra.push(["Perso", id.trim(), nm.trim()]); c.model = id.trim(); c.profile = null; S.set.model = c.model; save(); header(); v.close(); toast("Modèle ajouté"); };
   };
   const v = sheet(""); draw(v); }
 function profileSheet(p) { p = p || { id: uid(), name: "", icon: "🧠", model: cur().model, persona: cur().persona, system: "", temp: .7, max: 0, effort: "" }; const isNew = !S.profiles.find(x => x.id === p.id);
