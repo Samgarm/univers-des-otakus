@@ -1,0 +1,21 @@
+RELAIS CLOUDFLARE — notifications même app fermée (nouveau)
+
+A) Mettre à jour le code
+1. Cloudflare > Workers & Pages > cercle-ia > Edit code : efface tout, colle le nouveau relais-cloudflare.js, Deploy.
+
+B) Créer la mémoire des notifications (gratuit, 1 minute)
+2. Menu de gauche : Storage & Databases > KV > Create instance (ou « Create namespace »), nom : cercle-push > Create.
+3. Retourne dans ton Worker cercle-ia > Settings > Bindings > Add > KV namespace.
+   - Variable name : PUSHKV   (exactement, en majuscules)
+   - KV namespace : cercle-push > Save / Deploy.
+
+C) Activer le passage automatique (les personnages t'écrivent)
+4. Worker cercle-ia > Settings > Triggers > Cron Triggers > Add > choisis « Every 15 minutes » (ou écris */15 * * * *) > Add.
+
+D) Les clés de notification (déjà faites si tu as suivi l'étape précédente)
+- Variable texte VAPID_PUBLIC et secret VAPID_PRIVATE (valeurs dans vapid-prive.txt).
+
+E) Dans l'app
+- Moi > Mon compte > « Activer les notifications » (chaque ami le fait sur son téléphone).
+- Ensuite, quand tu es absent plus de 4 h, tes personnages peuvent t'écrire (« ça fait un bail »), un ex peut insister, et tu es prévenu si tu as faim ou si un prêt arrive à échéance. Maximum 3 notifications par jour, entre 8 h et 21 h.
+Ne publie jamais vapid-prive.txt sur GitHub.
