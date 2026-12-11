@@ -1,0 +1,6 @@
+LE CERCLE
+
+1) Mets tous les fichiers du zip à la racine d'un dépôt GitHub (sauf vapid-prive.txt s'il traîne), active GitHub Pages.
+2) Ouvre le lien dans Chrome, menu ⋮ > Installer l'application.
+3) Clés IA : seulement dans le relais Cloudflare (jamais dans GitHub). Notifications : voir RELAIS.txt.
+4) Amis, portefeuille, marché, duels, village en ligne : publie le nouveau firestore.rules (GUIDE-FIREBASE.txt).
